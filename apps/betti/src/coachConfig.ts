@@ -53,6 +53,7 @@ export const bettiConfig: CoachConfig = {
     qualifications: {
       src: aboutQualifications,
       srcSet: `${aboutQualificationsSmall} 480w, ${aboutQualifications} 720w`,
+      focalY: 20,
     },
     memberships: {
       src: aboutMemberships,
