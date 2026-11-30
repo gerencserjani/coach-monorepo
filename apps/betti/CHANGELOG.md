@@ -1,3 +1,9 @@
+## [1.42.2](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.1...v1.42.2) (2026-11-30)
+
+### Bug Fixes
+
+- Rólam szakasz Képzettségeim tab fotó cseréje ([#132](https://github.com/gerencserjani/coach-monorepo/issues/132)) ([f0845d9](https://github.com/gerencserjani/coach-monorepo/commit/f0845d992afb48f62329b504bf9a5612f453dabd))
+
 ## [1.42.1](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.0...v1.42.1) (2026-10-30)
 
 ### Bug Fixes
