@@ -152,7 +152,8 @@
       "phoneInvalid": "Adj meg egy érvényes telefonszámot.",
       "submit": "Foglalás véglegesítése",
       "submitting": "Foglalás folyamatban…",
-      "back": "Vissza"
+      "back": "Vissza",
+      "terms": "Elfogadom az <aszf>ÁSZF-et</aszf> és az <privacy>Adatkezelési tájékoztatót</privacy>."
     },
     "confirmation": {
       "heading": "Foglalás megerősítve!",

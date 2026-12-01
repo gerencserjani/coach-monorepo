@@ -15,6 +15,14 @@ export default function Footer(): ReactElement {
           © {year} {siteName}
         </span>
         <span>{t("footer.tagline")}</span>
+        <span className="flex gap-4">
+          <a href="/aszf" className="hover:text-accent">
+            {t("footer.aszfLink")}
+          </a>
+          <a href="/adatkezelesi-tajekoztato" className="hover:text-accent">
+            {t("footer.privacyLink")}
+          </a>
+        </span>
       </Container>
     </footer>
   );

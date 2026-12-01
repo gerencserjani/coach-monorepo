@@ -8,6 +8,10 @@ import BookingForm from "./BookingForm";
 // react-i18next's own docs recommend stubbing useTranslation for this.
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
+  // The real Trans renders its `components` prop's elements around the
+  // translated text -- irrelevant here since no test asserts on the ÁSZF/
+  // privacy link text itself, just that the checkbox gates submission.
+  Trans: ({ i18nKey }: { i18nKey: string }) => i18nKey,
 }));
 
 describe("BookingForm", () => {
@@ -65,6 +69,9 @@ describe("BookingForm", () => {
     const submitButton = screen.getByRole("button", {
       name: "booking.form.submit",
     });
+    expect(submitButton).toBeDisabled();
+
+    await user.click(screen.getByRole("checkbox"));
     expect(submitButton).toBeEnabled();
 
     await user.click(submitButton);
@@ -74,6 +81,27 @@ describe("BookingForm", () => {
     expect(values.clientName).toBe("Teszt Elek");
     expect(values.clientEmail).toBe("teszt@example.com");
     expect(values.clientPhone).toBe("+36301234567");
+    expect(values.termsAccepted).toBe(true);
+  });
+
+  it("disables submit until the ÁSZF/privacy checkbox is ticked, even with a valid phone", async () => {
+    const user = userEvent.setup();
+    render(
+      <BookingForm
+        onSubmit={vi.fn()}
+        onBack={vi.fn()}
+        isSubmitting={false}
+        error={null}
+      />,
+    );
+
+    const phoneField =
+      document.querySelector<HTMLInputElement>(".phone-input input")!;
+    await user.type(phoneField, "301234567");
+
+    expect(
+      screen.getByRole("button", { name: "booking.form.submit" }),
+    ).toBeDisabled();
   });
 
   it("calls onBack when the back button is clicked", async () => {

@@ -152,7 +152,8 @@
       "phoneInvalid": "Adj meg egy érvényes telefonszámot.",
       "submit": "Foglalás véglegesítése",
       "submitting": "Foglalás folyamatban…",
-      "back": "Vissza"
+      "back": "Vissza",
+      "terms": "Elfogadom az <aszf>ÁSZF-et</aszf> és az <privacy>Adatkezelési tájékoztatót</privacy>."
     },
     "confirmation": {
       "heading": "Foglalás megerősítve!",
@@ -193,6 +194,19 @@
     "whatsappFab": "Írj nekünk WhatsAppon"
   },
   "footer": {
-    "tagline": "Családi és párkapcsolati coach"
+    "tagline": "Családi és párkapcsolati coach",
+    "aszfLink": "ÁSZF",
+    "privacyLink": "Adatkezelési tájékoztató"
+  },
+  "legal": {
+    "backToHome": "Vissza a főoldalra",
+    "aszf": {
+      "title": "Általános Szerződési Feltételek",
+      "placeholder": "Ez a tartalom hamarosan elérhető lesz."
+    },
+    "privacy": {
+      "title": "Adatkezelési tájékoztató",
+      "placeholder": "Ez a tartalom hamarosan elérhető lesz."
+    }
   }
 }

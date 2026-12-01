@@ -691,6 +691,7 @@ export interface components {
       clientNote?: string;
       /** @enum {string} */
       locale: "hu" | "en";
+      termsAccepted: boolean;
     };
     BookingCoachResponseDto: {
       id: string;
@@ -731,6 +732,8 @@ export interface components {
       googleEventId: string | null;
       meetLink: string | null;
       originUrl: string | null;
+      /** Format: date-time */
+      termsAcceptedAt: string | null;
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */

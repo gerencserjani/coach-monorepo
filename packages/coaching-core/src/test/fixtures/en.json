@@ -152,7 +152,8 @@
       "phoneInvalid": "Enter a valid phone number.",
       "submit": "Confirm booking",
       "submitting": "Booking…",
-      "back": "Back"
+      "back": "Back",
+      "terms": "I accept the <aszf>Terms & Conditions</aszf> and the <privacy>Privacy Policy</privacy>."
     },
     "confirmation": {
       "heading": "Booking confirmed!",
