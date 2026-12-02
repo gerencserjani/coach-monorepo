@@ -58,6 +58,9 @@ describe("EventTypesPage reorder", () => {
       http.get(`${API_URL}/event-types/mine`, () =>
         HttpResponse.json(currentList),
       ),
+      http.get(`${API_URL}/admin/google/status`, () =>
+        HttpResponse.json({ connected: true }),
+      ),
       http.patch(`${API_URL}/event-types/reorder`, async ({ request }) => {
         reorderBody = (await request.json()) as { ids: string[] };
         // Mirrors what the real backend does: persist the new order so the
@@ -92,6 +95,9 @@ describe("EventTypesPage reorder", () => {
     server.use(
       http.get(`${API_URL}/event-types/mine`, () =>
         HttpResponse.json(initialList),
+      ),
+      http.get(`${API_URL}/admin/google/status`, () =>
+        HttpResponse.json({ connected: true }),
       ),
       http.patch(`${API_URL}/event-types/reorder`, () =>
         HttpResponse.json(
