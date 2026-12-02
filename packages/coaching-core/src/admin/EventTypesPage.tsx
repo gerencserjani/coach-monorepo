@@ -288,7 +288,7 @@ function EventTypeForm({
   );
   const price = priceInput === "" ? null : Number(priceInput);
   const [locations, setLocations] = useState<LocationType[]>(
-    eventType?.locations ?? ["GOOGLE_MEET"],
+    eventType?.locations ?? (googleConnected ? ["GOOGLE_MEET"] : ["PHONE"]),
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -385,16 +385,38 @@ function EventTypeForm({
       <fieldset className="text-sm">
         <legend className="mb-1 text-ink-soft">Helyszínek</legend>
         <div className="flex gap-4 text-ink-soft">
-          {ALL_LOCATIONS.map((loc) => (
-            <label key={loc} className="flex items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={locations.includes(loc)}
-                onChange={() => toggleLocation(loc)}
-              />
-              {LOCATION_LABELS[loc]}
-            </label>
-          ))}
+          {ALL_LOCATIONS.map((loc) => {
+            const isSelected = locations.includes(loc);
+            // Can't newly add GOOGLE_MEET without a Google connection -- but
+            // if it's already selected (e.g. the connection was later
+            // revoked), still allow removing it.
+            const disabled =
+              loc === "GOOGLE_MEET" && !googleConnected && !isSelected;
+            return (
+              <label
+                key={loc}
+                className={[
+                  "flex items-center gap-1.5",
+                  disabled && "opacity-50",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                title={
+                  disabled
+                    ? "Előbb kösd össze a Google-fiókodat (Google Naptár menüpont)"
+                    : undefined
+                }
+              >
+                <input
+                  type="checkbox"
+                  checked={isSelected}
+                  disabled={disabled}
+                  onChange={() => toggleLocation(loc)}
+                />
+                {LOCATION_LABELS[loc]}
+              </label>
+            );
+          })}
         </div>
         {locations.includes("GOOGLE_MEET") && !googleConnected && (
           <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">

@@ -58,7 +58,7 @@ function queryWarning() {
 }
 
 describe("EventTypesPage Google Meet connection warning", () => {
-  it("warns in the form when GOOGLE_MEET is selected but Google Calendar isn't connected", async () => {
+  it("defaults a new event type to PHONE (not GOOGLE_MEET) and disables the GOOGLE_MEET checkbox when not connected", async () => {
     const user = userEvent.setup();
     server.use(
       http.get(`${API_URL}/event-types/mine`, () => HttpResponse.json([])),
@@ -72,11 +72,23 @@ describe("EventTypesPage Google Meet connection warning", () => {
       await screen.findByRole("button", { name: "Új szolgáltatás" }),
     );
 
-    // New event types default to GOOGLE_MEET, so the warning shows immediately.
-    expect(await findWarning()).toBeInTheDocument();
+    const googleMeetCheckbox = await screen.findByRole("checkbox", {
+      name: "Google Meet",
+    });
+    expect(googleMeetCheckbox).toBeDisabled();
+    expect(googleMeetCheckbox).not.toBeChecked();
+    expect(
+      await screen.findByRole("checkbox", { name: "Telefon" }),
+    ).toBeChecked();
+    // Not selected, so nothing to warn about yet.
+    expect(queryWarning()).not.toBeInTheDocument();
+
+    // Disabled -- clicking it must not add the location.
+    await user.click(googleMeetCheckbox);
+    expect(googleMeetCheckbox).not.toBeChecked();
   });
 
-  it("does not warn once Google Calendar is connected", async () => {
+  it("does not warn or disable anything once Google Calendar is connected", async () => {
     const user = userEvent.setup();
     server.use(
       http.get(`${API_URL}/event-types/mine`, () =>
@@ -93,11 +105,13 @@ describe("EventTypesPage Google Meet connection warning", () => {
     renderPage();
     await user.click(await screen.findByText("Szerkesztés"));
 
-    expect(await screen.findByLabelText("Cím")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("checkbox", { name: "Google Meet" }),
+    ).not.toBeDisabled();
     expect(queryWarning()).not.toBeInTheDocument();
   });
 
-  it("warns when editing an existing event type that already offers GOOGLE_MEET", async () => {
+  it("warns but still allows removing GOOGLE_MEET when editing an event type that already offers it", async () => {
     const user = userEvent.setup();
     server.use(
       http.get(`${API_URL}/event-types/mine`, () =>
@@ -111,6 +125,16 @@ describe("EventTypesPage Google Meet connection warning", () => {
     renderPage();
     await user.click(await screen.findByText("Szerkesztés"));
 
+    const googleMeetCheckbox = await screen.findByRole("checkbox", {
+      name: "Google Meet",
+    });
+    expect(googleMeetCheckbox).toBeChecked();
+    expect(googleMeetCheckbox).not.toBeDisabled();
     expect(await findWarning()).toBeInTheDocument();
+
+    // Already-offered GOOGLE_MEET can still be removed, even disconnected.
+    await user.click(googleMeetCheckbox);
+    expect(googleMeetCheckbox).not.toBeChecked();
+    expect(queryWarning()).not.toBeInTheDocument();
   });
 });
