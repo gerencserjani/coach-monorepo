@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent, type ReactElement } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { adminApi } from "../api/endpoints";
 import { getErrorMessage } from "../api/client";
 import type { EventType, LocationType } from "../api/models";
@@ -19,6 +20,12 @@ export default function EventTypesPage(): ReactElement {
   const { data: eventTypes, isLoading } = useQuery({
     queryKey: ["admin", "event-types"],
     queryFn: adminApi.eventTypesMine,
+  });
+  // Shares its cache key with GoogleStatusPage's own query, so switching
+  // between the two admin pages never shows stale connect/disconnect state.
+  const { data: googleStatus } = useQuery({
+    queryKey: ["admin", "google-status"],
+    queryFn: adminApi.googleStatus,
   });
   const [editing, setEditing] = useState<EventType | "new" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -112,6 +119,7 @@ export default function EventTypesPage(): ReactElement {
       {editing && (
         <EventTypeForm
           eventType={editing === "new" ? null : editing}
+          googleConnected={googleStatus?.connected ?? false}
           onClose={() => setEditing(null)}
         />
       )}
@@ -258,9 +266,11 @@ export default function EventTypesPage(): ReactElement {
 
 function EventTypeForm({
   eventType,
+  googleConnected,
   onClose,
 }: {
   eventType: EventType | null;
+  googleConnected: boolean;
   onClose: () => void;
 }): ReactElement {
   const queryClient = useQueryClient();
@@ -386,6 +396,16 @@ function EventTypeForm({
             </label>
           ))}
         </div>
+        {locations.includes("GOOGLE_MEET") && !googleConnected && (
+          <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+            Nincs összekötve Google-fiók, úgyhogy a Google Meet helyszínnel
+            jelenleg senki nem tud foglalni.{" "}
+            <Link to="/admin/google" className="underline">
+              Összekapcsolás itt
+            </Link>
+            .
+          </p>
+        )}
       </fieldset>
 
       {error && (
