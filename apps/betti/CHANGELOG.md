@@ -1,3 +1,10 @@
+## [1.42.3](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.2...v1.42.3) (2026-12-02)
+
+### Bug Fixes
+
+- block adding GOOGLE_MEET as a new location when not connected ([aed45c5](https://github.com/gerencserjani/coach-monorepo/commit/aed45c5447da594e0add52f2ec458a1e2605bc9d))
+- warn in the admin UI when GOOGLE_MEET is offered without a Google connection ([12b1eb3](https://github.com/gerencserjani/coach-monorepo/commit/12b1eb33965bc5bb6f6c49a46a41bec45f6a14e3))
+
 ## [1.42.2](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.1...v1.42.2) (2026-11-30)
 
 ### Bug Fixes
