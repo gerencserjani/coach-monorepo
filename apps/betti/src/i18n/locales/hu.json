@@ -200,13 +200,12 @@
   },
   "legal": {
     "backToHome": "Vissza a főoldalra",
+    "download": "Letöltés PDF-ben ↓",
     "aszf": {
-      "title": "Általános Szerződési Feltételek",
-      "placeholder": "Ez a tartalom hamarosan elérhető lesz."
+      "title": "Általános Szerződési Feltételek"
     },
     "privacy": {
-      "title": "Adatkezelési tájékoztató",
-      "placeholder": "Ez a tartalom hamarosan elérhető lesz."
+      "title": "Adatkezelési tájékoztató"
     }
   }
 }

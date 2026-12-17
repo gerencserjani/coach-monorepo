@@ -200,13 +200,12 @@
   },
   "legal": {
     "backToHome": "Back to homepage",
+    "download": "Download as PDF ↓",
     "aszf": {
-      "title": "Terms & Conditions",
-      "placeholder": "This content will be available soon."
+      "title": "Terms & Conditions"
     },
     "privacy": {
-      "title": "Privacy Policy",
-      "placeholder": "This content will be available soon."
+      "title": "Privacy Policy"
     }
   }
 }
