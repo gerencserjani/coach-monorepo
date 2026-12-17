@@ -1,3 +1,10 @@
+# [1.43.0](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.3...v1.43.0) (2026-12-17)
+
+### Features
+
+- require ÁSZF/privacy consent before booking ([#121](https://github.com/gerencserjani/coach-monorepo/issues/121)) ([f536f2e](https://github.com/gerencserjani/coach-monorepo/commit/f536f2eb602af49db72211c027bb59697a7bf9c5))
+- show real ÁSZF/Adatkezelési tájékoztató PDFs instead of placeholder ([#121](https://github.com/gerencserjani/coach-monorepo/issues/121)) ([560961f](https://github.com/gerencserjani/coach-monorepo/commit/560961fdd32a34013a0ce0e0655b93fff07d5465))
+
 ## [1.42.3](https://github.com/gerencserjani/coach-monorepo/compare/v1.42.2...v1.42.3) (2026-12-02)
 
 ### Bug Fixes
