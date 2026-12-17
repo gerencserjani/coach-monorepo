@@ -32,6 +32,10 @@ const ForgotPasswordPage = lazy(
 const ResetPasswordPage = lazy(
   () => import("@coaching/core/admin/ResetPasswordPage.tsx"),
 );
+// Linked from the booking form's consent checkbox (opened in a new tab, so
+// an in-progress booking isn't lost) and from the footer -- placeholder
+// copy until the real ÁSZF/Adatkezelési tájékoztató text exists (#121).
+const LegalPage = lazy(() => import("@coaching/core/legal/LegalPage.tsx"));
 
 function App() {
   return (
@@ -67,6 +71,22 @@ function App() {
           element={
             <Suspense fallback={null}>
               <ResetPasswordPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/aszf"
+          element={
+            <Suspense fallback={null}>
+              <LegalPage page="aszf" />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/adatkezelesi-tajekoztato"
+          element={
+            <Suspense fallback={null}>
+              <LegalPage page="privacy" />
             </Suspense>
           }
         />

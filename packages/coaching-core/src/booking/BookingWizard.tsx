@@ -112,6 +112,7 @@ export default function BookingWizard(): ReactElement {
       clientPhone: values.clientPhone,
       clientNote: values.clientNote || undefined,
       locale: i18n.language.startsWith("hu") ? "hu" : "en",
+      termsAccepted: values.termsAccepted,
     });
   };
 

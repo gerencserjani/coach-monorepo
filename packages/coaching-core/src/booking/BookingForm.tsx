@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactElement } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 // Use the "min" metadata build: much smaller bundle, still validates
 // international phone number formats correctly -- we don't need the full
 // build's extra carrier/line-type detection.
@@ -11,6 +11,7 @@ export interface BookingFormValues {
   clientEmail: string;
   clientPhone: string;
   clientNote: string;
+  termsAccepted: boolean;
 }
 
 export default function BookingForm({
@@ -29,13 +30,20 @@ export default function BookingForm({
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState<string>();
   const [clientNote, setClientNote] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   const isPhoneValid = !!clientPhone && isValidPhoneNumber(clientPhone);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!isPhoneValid || !clientPhone) return;
-    onSubmit({ clientName, clientEmail, clientPhone, clientNote });
+    if (!isPhoneValid || !clientPhone || !termsAccepted) return;
+    onSubmit({
+      clientName,
+      clientEmail,
+      clientPhone,
+      clientNote,
+      termsAccepted,
+    });
   };
 
   return (
@@ -95,6 +103,38 @@ export default function BookingForm({
         />
       </label>
 
+      <label className="flex items-start gap-2.5 text-sm">
+        <input
+          type="checkbox"
+          checked={termsAccepted}
+          onChange={(e) => setTermsAccepted(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+        />
+        <span className="text-[13.5px] text-ink-soft">
+          <Trans
+            i18nKey="booking.form.terms"
+            components={{
+              aszf: (
+                <a
+                  href="/aszf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline"
+                />
+              ),
+              privacy: (
+                <a
+                  href="/adatkezelesi-tajekoztato"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline"
+                />
+              ),
+            }}
+          />
+        </span>
+      </label>
+
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       <div className="flex items-center gap-3">
@@ -107,7 +147,7 @@ export default function BookingForm({
         </button>
         <button
           type="submit"
-          disabled={isSubmitting || !isPhoneValid}
+          disabled={isSubmitting || !isPhoneValid || !termsAccepted}
           className="ml-auto rounded-full bg-ink px-6 py-2.5 text-sm text-bg no-underline transition-opacity duration-200 hover:opacity-85 disabled:opacity-50"
         >
           {isSubmitting

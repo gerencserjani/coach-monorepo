@@ -154,6 +154,7 @@ describe("BookingWizard", () => {
     const phoneField =
       document.querySelector<HTMLInputElement>(".phone-input input")!;
     await user.type(phoneField, "301234567");
+    await user.click(screen.getByRole("checkbox"));
 
     const submitButton = screen.getByRole("button", {
       name: /időpont lefoglalása|foglalás/i,
@@ -175,6 +176,7 @@ describe("BookingWizard", () => {
       clientName: "Teszt Elek",
       clientEmail: "teszt@example.com",
       clientPhone: "+36301234567",
+      termsAccepted: true,
     });
   });
 
@@ -234,6 +236,7 @@ describe("BookingWizard", () => {
     const phoneField =
       document.querySelector<HTMLInputElement>(".phone-input input")!;
     await user.type(phoneField, "301234567");
+    await user.click(screen.getByRole("checkbox"));
 
     const submitButton = screen.getByRole("button", {
       name: /időpont lefoglalása|foglalás/i,
@@ -282,6 +285,7 @@ describe("BookingWizard", () => {
     const phoneField =
       document.querySelector<HTMLInputElement>(".phone-input input")!;
     await user.type(phoneField, "301234567");
+    await user.click(screen.getByRole("checkbox"));
 
     const submitButton = screen.getByRole("button", {
       name: /időpont lefoglalása|foglalás/i,

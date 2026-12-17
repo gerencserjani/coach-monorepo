@@ -152,7 +152,8 @@
       "phoneInvalid": "Enter a valid phone number.",
       "submit": "Confirm booking",
       "submitting": "Booking…",
-      "back": "Back"
+      "back": "Back",
+      "terms": "I accept the <aszf>Terms & Conditions</aszf> and the <privacy>Privacy Policy</privacy>."
     },
     "confirmation": {
       "heading": "Booking confirmed!",
@@ -193,6 +194,18 @@
     "whatsappFab": "Message us on WhatsApp"
   },
   "footer": {
-    "tagline": "Family & couples communication coach"
+    "tagline": "Family & couples communication coach",
+    "aszfLink": "Terms & Conditions",
+    "privacyLink": "Privacy Policy"
+  },
+  "legal": {
+    "backToHome": "Back to homepage",
+    "download": "Download as PDF ↓",
+    "aszf": {
+      "title": "Terms & Conditions"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    }
   }
 }
